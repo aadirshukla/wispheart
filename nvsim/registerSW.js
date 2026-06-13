@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/WISP/nvsim/sw.js', { scope: '/WISP/nvsim/' })})}
