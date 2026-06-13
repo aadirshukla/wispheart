@@ -1,0 +1,250 @@
+/* ============================================================================
+   WISP — Design Tokens (single source of truth)
+   ----------------------------------------------------------------------------
+   Premium-through-restraint: near-monochrome paper base, ONE amber accent,
+   flat surfaces, 1px hairline borders, rare soft shadows. No gradients, no
+   blur, no glow. The live data viz uses a contained dark "instrument well".
+
+   Theme is driven by --wisp-* below. The legacy --color-* token names used
+   across style.css are mapped onto these in style.css :root, so nothing is
+   renamed and every existing var() keeps resolving.
+
+   To retheme the entire product, edit THIS file only.
+   - Flip base paper -> ink:  swap the :root block values with the dark block.
+   - Flip accent amber -> blue: change --wisp-accent* (and -rgb) in both themes.
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* — Base surfaces (warm paper) — */
+  --wisp-bg:          #FAFAF8;  /* page */
+  --wisp-bg-sunken:   #F1F1EC;  /* wells, insets, code */
+  --wisp-surface:     #FFFFFF;  /* cards, panels */
+  --wisp-surface-2:   #F6F6F1;  /* secondary surface, hover, stripes */
+
+  /* — Ink + warm-gray hierarchy — */
+  --wisp-text:        #1A1A17;  /* near-black, warm */
+  --wisp-text-2:      #6A6A62;  /* secondary */
+  --wisp-text-3:      #9C9C93;  /* tertiary / muted */
+
+  /* — Hairline borders — */
+  --wisp-border:      rgba(26, 26, 20, 0.10);
+  --wisp-border-2:    rgba(26, 26, 20, 0.17);
+
+  /* — THE accent (amber) — primary CTA, live state, key data only — */
+  --wisp-accent:        #E8590C;
+  --wisp-accent-hover:  #CF4F08;
+  --wisp-accent-active: #B84607;
+  --wisp-accent-rgb:    232, 89, 12;
+  --wisp-accent-soft:   rgba(232, 89, 12, 0.10);  /* tint background */
+  --wisp-on-accent:     #FFFFFF;                   /* text on accent fill */
+  --wisp-focus:         rgba(232, 89, 12, 0.40);
+
+  /* — Status semantics (restrained; amber = active/live/good, red = problem) — */
+  --wisp-success:       #E8590C;  /* intentionally the accent: live/healthy */
+  --wisp-success-rgb:   232, 89, 12;
+  --wisp-warning:       #B7791F;  /* muted ochre, distinct from bright accent */
+  --wisp-warning-rgb:   183, 121, 31;
+  --wisp-danger:        #BC4B3C;  /* restrained brick red */
+  --wisp-danger-rgb:    188, 75, 60;
+  --wisp-info:          #6A6A62;  /* grayscale */
+  --wisp-info-rgb:      106, 106, 98;
+
+  /* — Instrument well (dark, used on BOTH themes for live data viz) — */
+  --wisp-well:        #14140F;  /* instrument background */
+  --wisp-well-2:      #1E1E18;  /* well panel / row */
+  --wisp-well-line:   rgba(255, 255, 250, 0.07);  /* grid / hairlines in well */
+  --wisp-well-text:   #C9C9BF;
+  --wisp-well-text-2: #7E7E74;
+  /* single-hue scientific ramp anchor for waterfall/bars (build with alpha) */
+  --wisp-ramp:        #F2761E;
+  --wisp-ramp-rgb:    242, 118, 30;
+
+  /* — Type — */
+  --wisp-font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Helvetica, Arial, sans-serif;
+  --wisp-font-mono: "Geist Mono", ui-monospace, "SF Mono", "Berkeley Mono",
+    Menlo, Monaco, Consolas, monospace;
+
+  /* — Radii (modest) — */
+  --wisp-radius-sm: 8px;
+  --wisp-radius:    10px;
+  --wisp-radius-lg: 12px;
+
+  /* — Shadows (rare, soft) — */
+  --wisp-shadow-sm: 0 1px 2px rgba(26, 26, 20, 0.05);
+  --wisp-shadow:    0 2px 10px -3px rgba(26, 26, 20, 0.09);
+  --wisp-shadow-lg: 0 16px 40px -12px rgba(26, 26, 20, 0.14);
+
+  /* — Select caret (theme-aware stroke) — */
+  --wisp-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231A1A17' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+/* ── Ink (dark) — OS preference ─────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --wisp-bg:          #0F0F0F;
+    --wisp-bg-sunken:   #090909;
+    --wisp-surface:     #161616;
+    --wisp-surface-2:   #1E1E1E;
+
+    --wisp-text:        #F2F2EC;
+    --wisp-text-2:      #A2A29A;
+    --wisp-text-3:      #6E6E66;
+
+    --wisp-border:      rgba(255, 255, 250, 0.10);
+    --wisp-border-2:    rgba(255, 255, 250, 0.18);
+
+    --wisp-accent:        #F2761E;
+    --wisp-accent-hover:  #FF8733;
+    --wisp-accent-active: #D9651A;
+    --wisp-accent-rgb:    242, 118, 30;
+    --wisp-accent-soft:   rgba(242, 118, 30, 0.14);
+    --wisp-on-accent:     #140F08;
+    --wisp-focus:         rgba(242, 118, 30, 0.45);
+
+    --wisp-success:       #F2761E;
+    --wisp-success-rgb:   242, 118, 30;
+    --wisp-warning:       #D9A441;
+    --wisp-warning-rgb:   217, 164, 65;
+    --wisp-danger:        #E5645A;
+    --wisp-danger-rgb:    229, 100, 90;
+    --wisp-info:          #A2A29A;
+    --wisp-info-rgb:      162, 162, 154;
+
+    --wisp-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40);
+    --wisp-shadow:    0 2px 12px -3px rgba(0, 0, 0, 0.55);
+    --wisp-shadow-lg: 0 18px 44px -12px rgba(0, 0, 0, 0.65);
+
+    --wisp-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F2F2EC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  }
+}
+
+/* ── Manual theme overrides (theme-toggle.js sets html[data-color-scheme]) ── */
+[data-color-scheme="dark"] {
+  color-scheme: dark;
+
+  --wisp-bg:          #0F0F0F;
+  --wisp-bg-sunken:   #090909;
+  --wisp-surface:     #161616;
+  --wisp-surface-2:   #1E1E1E;
+
+  --wisp-text:        #F2F2EC;
+  --wisp-text-2:      #A2A29A;
+  --wisp-text-3:      #6E6E66;
+
+  --wisp-border:      rgba(255, 255, 250, 0.10);
+  --wisp-border-2:    rgba(255, 255, 250, 0.18);
+
+  --wisp-accent:        #F2761E;
+  --wisp-accent-hover:  #FF8733;
+  --wisp-accent-active: #D9651A;
+  --wisp-accent-rgb:    242, 118, 30;
+  --wisp-accent-soft:   rgba(242, 118, 30, 0.14);
+  --wisp-on-accent:     #140F08;
+  --wisp-focus:         rgba(242, 118, 30, 0.45);
+
+  --wisp-success:       #F2761E;
+  --wisp-success-rgb:   242, 118, 30;
+  --wisp-warning:       #D9A441;
+  --wisp-warning-rgb:   217, 164, 65;
+  --wisp-danger:        #E5645A;
+  --wisp-danger-rgb:    229, 100, 90;
+  --wisp-info:          #A2A29A;
+  --wisp-info-rgb:      162, 162, 154;
+
+  --wisp-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --wisp-shadow:    0 2px 12px -3px rgba(0, 0, 0, 0.55);
+  --wisp-shadow-lg: 0 18px 44px -12px rgba(0, 0, 0, 0.65);
+
+  --wisp-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F2F2EC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+[data-color-scheme="light"] {
+  color-scheme: light;
+
+  --wisp-bg:          #FAFAF8;
+  --wisp-bg-sunken:   #F1F1EC;
+  --wisp-surface:     #FFFFFF;
+  --wisp-surface-2:   #F6F6F1;
+
+  --wisp-text:        #1A1A17;
+  --wisp-text-2:      #6A6A62;
+  --wisp-text-3:      #9C9C93;
+
+  --wisp-border:      rgba(26, 26, 20, 0.10);
+  --wisp-border-2:    rgba(26, 26, 20, 0.17);
+
+  --wisp-accent:        #E8590C;
+  --wisp-accent-hover:  #CF4F08;
+  --wisp-accent-active: #B84607;
+  --wisp-accent-rgb:    232, 89, 12;
+  --wisp-accent-soft:   rgba(232, 89, 12, 0.10);
+  --wisp-on-accent:     #FFFFFF;
+  --wisp-focus:         rgba(232, 89, 12, 0.40);
+
+  --wisp-success:       #E8590C;
+  --wisp-success-rgb:   232, 89, 12;
+  --wisp-warning:       #B7791F;
+  --wisp-warning-rgb:   183, 121, 31;
+  --wisp-danger:        #BC4B3C;
+  --wisp-danger-rgb:    188, 75, 60;
+  --wisp-info:          #6A6A62;
+  --wisp-info-rgb:      106, 106, 98;
+
+  --wisp-shadow-sm: 0 1px 2px rgba(26, 26, 20, 0.05);
+  --wisp-shadow:    0 2px 10px -3px rgba(26, 26, 20, 0.09);
+  --wisp-shadow-lg: 0 16px 40px -12px rgba(26, 26, 20, 0.14);
+
+  --wisp-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231A1A17' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+/* Honor reduced-motion at the design-system level */
+@media (prefers-reduced-motion: reduce) {
+  :root { --wisp-motion-fast: 0ms; --wisp-motion: 0ms; }
+}
+:root { --wisp-motion-fast: 140ms; --wisp-motion: 220ms; --wisp-ease: cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* ============================================================================
+   LEGACY TOKEN BRIDGE
+   Maps the existing --color-* token names (referenced throughout style.css)
+   onto Wisp tokens. This file is linked AFTER style.css on index.html, so
+   these declarations win the cascade and the old teal/cyan token values
+   become inert WITHOUT editing style.css's token blocks. Same specificity
+   (:root), later source order = wins. Theme is carried by --wisp-* above.
+   ============================================================================ */
+:root {
+  --color-background:        var(--wisp-bg);
+  --color-surface:           var(--wisp-surface);
+  --color-text:              var(--wisp-text);
+  --color-text-secondary:    var(--wisp-text-2);
+  --color-primary:           var(--wisp-accent);
+  --color-primary-hover:     var(--wisp-accent-hover);
+  --color-primary-active:    var(--wisp-accent-active);
+  --color-secondary:         var(--wisp-surface-2);
+  --color-secondary-hover:   var(--wisp-bg-sunken);
+  --color-secondary-active:  var(--wisp-border);
+  --color-border:            var(--wisp-border);
+  --color-border-secondary:  var(--wisp-border);
+  --button-border-secondary: var(--wisp-border);
+  --color-btn-primary-text:  var(--wisp-on-accent);
+  --color-card-border:       var(--wisp-border);
+  --color-card-border-inner: var(--wisp-border);
+  --color-error:             var(--wisp-danger);
+  --color-success:           var(--wisp-success);
+  --color-warning:           var(--wisp-warning);
+  --color-info:              var(--wisp-info);
+  --color-focus-ring:        var(--wisp-focus);
+  --color-select-caret:      var(--wisp-caret);
+
+  --color-success-rgb:       var(--wisp-success-rgb);
+  --color-error-rgb:         var(--wisp-danger-rgb);
+  --color-warning-rgb:       var(--wisp-warning-rgb);
+  --color-info-rgb:          var(--wisp-info-rgb);
+
+  --font-family-base:        var(--wisp-font-sans);
+  --font-family-mono:        var(--wisp-font-mono);
+}
