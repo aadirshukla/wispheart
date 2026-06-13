@@ -1492,11 +1492,23 @@ canvas {
 .system-metrics-panel,
 .features-panel,
 .live-stats-panel {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  background: var(--wisp-surface);
+  border: 1px solid var(--wisp-border);
+  border-radius: var(--wisp-radius-lg);
   padding: var(--space-24);
   margin-bottom: var(--space-24);
+}
+
+.live-status-panel > h3,
+.system-metrics-panel > h3,
+.features-panel > h3,
+.live-stats-panel > h3 {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--wisp-text-3);
+  margin-bottom: var(--space-4);
 }
 
 .status-grid {
@@ -1575,7 +1587,17 @@ canvas {
 
 .metric-label {
   font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
+  color: var(--wisp-text-2);
+  font-weight: 500;
+}
+
+.cpu-usage,
+.memory-usage,
+.disk-usage {
+  font-family: var(--wisp-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-sm);
+  color: var(--wisp-text);
 }
 
 .progress-bar {
@@ -1655,8 +1677,11 @@ canvas {
 .person-count,
 .avg-confidence,
 .detection-count {
+  font-family: var(--wisp-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-bold);
+  font-weight: 500;
+  letter-spacing: -0.02em;
   color: var(--color-primary);
 }
 
@@ -2483,8 +2508,7 @@ canvas {
   position: fixed;
   inset: 0;
   z-index: 10000;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.68);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2918,8 +2942,7 @@ a:focus-visible,
   position: fixed;
   inset: 0;
   z-index: 10010;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.6);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -3155,7 +3178,6 @@ a:focus-visible,
 
 .conn-status-connected .conn-status-dot {
   background: var(--color-success);
-  box-shadow: 0 0 6px rgba(var(--color-success-rgb), 0.5);
 }
 
 .conn-status-reconnecting .conn-status-dot {
@@ -3340,8 +3362,7 @@ a:focus-visible,
   position: fixed;
   inset: 0;
   z-index: 10005;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3582,7 +3603,7 @@ a:focus-visible,
 .onboarding-highlight {
   position: relative;
   z-index: 10101;
-  box-shadow: 0 0 0 4px var(--color-primary), 0 0 0 9999px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 4px var(--wisp-accent), 0 0 0 9999px rgba(0, 0, 0, 0.55);
   border-radius: var(--radius-base);
   transition: box-shadow var(--duration-normal);
 }
