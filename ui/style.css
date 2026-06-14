@@ -867,11 +867,9 @@ body {
 
 .stat-value {
   font-family: var(--wisp-font-mono);
-  font-feature-settings: "tnum" 1;
-  font-variant-numeric: tabular-nums;
   font-size: var(--font-size-3xl);
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
   color: var(--wisp-accent);
   margin-bottom: var(--space-6);
   line-height: 1;

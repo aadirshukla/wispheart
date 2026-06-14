@@ -320,11 +320,11 @@ export class SignalVisualization {
       for (let s = 0; s < subcarriers; s++) {
         const cell = this._heatmapCells[t][s];
         const val = row[s] || 0;
-        // Color: dark blue (0) -> cyan (0.5) -> yellow (0.8) -> red (1.0)
+        // Color: fixed amber instrument ramp (dark well -> hot amber)
         cell.material.color.setHSL(
-          0.6 - val * 0.6,  // hue: 0.6 (blue) -> 0 (red)
-          0.9,               // saturation
-          0.1 + val * 0.5    // lightness: dim to bright
+          0.07,              // hue: fixed amber
+          0.85,              // saturation
+          0.12 + val * 0.5   // lightness: dim to bright
         );
       }
     }
@@ -357,7 +357,7 @@ export class SignalVisualization {
     }
     variance /= subcarriers;
     const activity = Math.min(1, variance / 2);
-    this._phaseLine.material.color.setHSL(0.3 - activity * 0.15, 1.0, 0.35 + activity * 0.3);
+    this._phaseLine.material.color.setHSL(0.07, 0.12, 0.35 + activity * 0.4);
   }
 
   _updateDoppler(delta) {
@@ -372,12 +372,12 @@ export class SignalVisualization {
       // Position bar bottom at y=0
       bar.position.y = bar.scale.y / 2;
 
-      // Color: blue (low) -> purple (mid) -> magenta (high)
+      // Color: fixed amber instrument ramp (dim -> hot amber)
       const val = target;
       bar.material.color.setHSL(
-        0.7 - val * 0.3, // blue to magenta
-        0.8,
-        0.25 + val * 0.35
+        0.07, // fixed amber
+        0.85,
+        0.12 + val * 0.5
       );
     }
   }
@@ -392,15 +392,15 @@ export class SignalVisualization {
     const coreScale = 0.8 + energy * 0.7;
     this._motionCore.scale.setScalar(coreScale);
     this._motionCore.material.color.setHSL(
-      0.3 - energy * 0.2,  // green -> yellow-green
-      1.0,
-      0.15 + energy * 0.4
+      0.07,  // fixed amber primary
+      0.85,
+      0.12 + energy * 0.5
     );
     this._motionCore.material.opacity = 0.4 + energy * 0.5;
 
     // Ring
     this._motionRing.material.opacity = 0.15 + energy * 0.5;
-    this._motionRing.material.color.setHSL(0.3 - energy * 0.15, 1.0, 0.4 + energy * 0.3);
+    this._motionRing.material.color.setHSL(0.07, 0.85, 0.4 + energy * 0.3);
 
     // Pulse rings
     for (const ring of this._pulseRings) {

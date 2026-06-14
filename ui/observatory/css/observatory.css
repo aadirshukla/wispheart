@@ -64,11 +64,6 @@ body {
   letter-spacing: -0.02em;
 }
 
-.pi {
-  color: var(--green-glow);
-  font-style: italic;
-  margin-right: 2px;
-}
 
 #brand-tagline {
   font-size: 11px;

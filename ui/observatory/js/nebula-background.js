@@ -54,24 +54,24 @@ void main() {
   float n1 = fbm(dir * 2.5 + uTime * 0.008, uOctaves);
   float n2 = fbm(dir * 4.0 - uTime * 0.005, max(1.0, uOctaves - 1.0));
 
-  // Foundation palette: deep blue-black with warm undertones
-  vec3 deepBlack  = vec3(0.03, 0.04, 0.06);
-  vec3 warmNavy   = vec3(0.04, 0.05, 0.10);
-  vec3 greenTint  = vec3(0.01, 0.06, 0.04);
+  // Wisp palette: warm near-black ink with a faint amber undertone (no blue/green)
+  vec3 inkBase   = vec3(0.055, 0.052, 0.047);
+  vec3 inkWarm   = vec3(0.085, 0.070, 0.052);
+  vec3 amberTint = vec3(0.110, 0.062, 0.024);
 
-  vec3 bg = mix(deepBlack, warmNavy, n1 * 0.5);
-  bg = mix(bg, greenTint, n2 * 0.15);
+  vec3 bg = mix(inkBase, inkWarm, n1 * 0.35);
+  bg = mix(bg, amberTint, n2 * 0.07);
 
-  // Subtle top-down gradient (lighter ceiling)
-  float upFactor = max(0.0, dir.y) * 0.08;
-  bg += vec3(0.02, 0.03, 0.05) * upFactor;
+  // Subtle top-down gradient (very faint warm ceiling)
+  float upFactor = max(0.0, dir.y) * 0.06;
+  bg += vec3(0.035, 0.030, 0.022) * upFactor;
 
-  // Very subtle dim stars (distant)
+  // Very subtle dim warm motes (distant)
   vec3 c = floor(dir * 200.0);
   vec3 h = hash33(c);
-  float star = step(0.998, h.x) * h.y * 0.15;
+  float star = step(0.9985, h.x) * h.y * 0.12;
   star *= 0.7 + 0.3 * sin(uTime * 1.5 + h.z * 80.0);
-  bg += vec3(0.6, 0.7, 0.8) * star;
+  bg += vec3(0.85, 0.72, 0.52) * star;
 
   gl_FragColor = vec4(bg, 1.0);
 }

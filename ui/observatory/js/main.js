@@ -21,14 +21,14 @@ import { HudController, DEFAULTS, SETTINGS_VERSION, PRESETS, SCENARIO_NAMES } fr
 
 // ---- Palette ----
 const C = {
-  greenGlow:  0x00d878,
-  greenBright:0x3eff8a,
-  greenDim:   0x0a6b3a,
+  greenGlow:  0xf2761e,
+  greenBright:0xff8a3a,
+  greenDim:   0x6b3a18,
   amber:      0xffb020,
-  blueSignal: 0x2090ff,
+  blueSignal: 0xe0651a,
   redAlert:   0xff3040,
   redHeart:   0xff4060,
-  bgDeep:     0x080c14,
+  bgDeep:     0x14110d,
 };
 
 // SCENARIO_NAMES, DEFAULTS, SETTINGS_VERSION, PRESETS imported from hud-controller.js
@@ -145,10 +145,10 @@ class Observatory {
   // ---- Lighting ----
 
   _setupLighting() {
-    this._ambient = new THREE.AmbientLight(0xccccdd, this.settings.ambient * 5.0);
+    this._ambient = new THREE.AmbientLight(0xccc6ba, this.settings.ambient * 5.0);
     this._scene.add(this._ambient);
 
-    const hemi = new THREE.HemisphereLight(0x6688bb, 0x203040, 1.2);
+    const hemi = new THREE.HemisphereLight(0x807468, 0x1c1610, 1.2);
     this._scene.add(hemi);
 
     const key = new THREE.DirectionalLight(0xffeedd, 1.2);
@@ -164,17 +164,17 @@ class Observatory {
     this._scene.add(key);
 
     // Fill light from opposite side
-    const fill = new THREE.DirectionalLight(0x8899bb, 0.7);
+    const fill = new THREE.DirectionalLight(0x88827a, 0.7);
     fill.position.set(-4, 5, -2);
     this._scene.add(fill);
 
     // Rim light from above/behind for edge definition
-    const rim = new THREE.DirectionalLight(0x6699cc, 0.5);
+    const rim = new THREE.DirectionalLight(0xc77a3a, 0.5);
     rim.position.set(0, 6, -5);
     this._scene.add(rim);
 
     // Overhead room light — general illumination
-    const overhead = new THREE.PointLight(0x8899aa, 1.0, 20, 1.0);
+    const overhead = new THREE.PointLight(0x9a8e7e, 1.0, 20, 1.0);
     overhead.position.set(0, 3.8, 0);
     this._scene.add(overhead);
   }
@@ -182,7 +182,7 @@ class Observatory {
   // ---- Room ----
 
   _buildRoom() {
-    this._grid = new THREE.GridHelper(12, 24, 0x1a4830, 0x0c2818);
+    this._grid = new THREE.GridHelper(12, 24, 0x3a2c18, 0x191108);
     this._grid.material.opacity = 0.5;
     this._grid.material.transparent = true;
     this._scene.add(this._grid);
@@ -253,7 +253,7 @@ class Observatory {
 
   _buildWifiWaves() {
     this._wifiWaves = [];
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 3; i++) {
       const radius = 0.8 + i * 1.0;
       const geo = new THREE.SphereGeometry(radius, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.6);
       const mat = new THREE.MeshBasicMaterial({
@@ -761,14 +761,11 @@ class Observatory {
     for (let i = 0; i < count; i++) {
       const v = field[i] || 0;
       let r, g, b;
-      if (v < 0.3) { r = 0; g = v * 1.5; b = v * 0.3; }
-      else if (v < 0.6) {
-        const t = (v - 0.3) / 0.3;
-        r = t * 0.3; g = 0.45 + t * 0.4; b = 0.09 - t * 0.05;
-      } else {
-        const t = (v - 0.6) / 0.4;
-        r = 0.3 + t * 0.7; g = 0.85 - t * 0.2; b = 0.04;
-      }
+      // single-hue amber ramp (dark warm -> bright amber), no green
+      const t = v < 0 ? 0 : (v > 1 ? 1 : v);
+      r = 0.10 + t * 0.85;
+      g = 0.04 + Math.pow(t, 1.1) * 0.42;
+      b = 0.01 + Math.pow(t, 2.0) * 0.08;
       this._fieldColors[i * 3] = r;
       this._fieldColors[i * 3 + 1] = g;
       this._fieldColors[i * 3 + 2] = b;

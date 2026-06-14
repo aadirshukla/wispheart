@@ -26,8 +26,8 @@ export class Onboarding {
   defineSteps() {
     this.steps = [
       {
-        title: 'Welcome to WISP',
-        text: 'WiFi-based human pose estimation that works through walls. Let\'s take a quick tour of the dashboard.',
+        title: 'Welcome to Wisp',
+        text: 'Presence and motion sensing from ordinary WiFi — no cameras. Let\'s take a quick tour of the dashboard.',
         target: null, // No highlight, centered
         position: 'center'
       },

@@ -482,8 +482,8 @@ function drawRssiSparkline() {
 
   // Gradient fill under line
   const grad = ctx.createLinearGradient(0, 0, 0, h);
-  grad.addColorStop(0, 'rgba(0,210,120,0.3)');
-  grad.addColorStop(1, 'rgba(0,210,120,0)');
+  grad.addColorStop(0, 'rgba(242,118,30,0.3)');
+  grad.addColorStop(1, 'rgba(242,118,30,0)');
 
   ctx.beginPath();
   for (let i = 0; i < len; i++) {
@@ -509,7 +509,7 @@ function drawRssiSparkline() {
     if (i === 0) ctx.moveTo(x, y);
     else ctx.lineTo(x, y);
   }
-  ctx.strokeStyle = '#00d878';
+  ctx.strokeStyle = '#F2761E';
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
@@ -519,11 +519,11 @@ function drawRssiSparkline() {
   const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 300);
   ctx.beginPath();
   ctx.arc(latestX, latestY, 2 + pulse, 0, Math.PI * 2);
-  ctx.fillStyle = '#00d878';
+  ctx.fillStyle = '#F2761E';
   ctx.fill();
   ctx.beginPath();
   ctx.arc(latestX, latestY, 4 + pulse * 2, 0, Math.PI * 2);
-  ctx.strokeStyle = `rgba(0,216,120,${0.3 + pulse * 0.3})`;
+  ctx.strokeStyle = `rgba(242,118,30,${0.3 + pulse * 0.3})`;
   ctx.lineWidth = 1;
   ctx.stroke();
 }

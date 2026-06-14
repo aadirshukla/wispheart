@@ -300,7 +300,7 @@ export class DashboardHUD {
       <div class="hud-bottom-right">
         <div class="hud-mode-badge mock" id="hud-mode-badge">MOCK</div>
         <div class="hud-row" style="margin-top: 4px;">
-          <span class="hud-label">WiFi DensePose</span>
+          <span class="hud-label">Wisp</span>
         </div>
       </div>
 

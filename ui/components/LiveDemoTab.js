@@ -153,7 +153,7 @@ export class LiveDemoTab {
 
           <div class="demo-header">
             <div class="demo-title">
-              <h2>Live Human Pose Detection</h2>
+              <h2>Live Motion &amp; Presence</h2>
               <div class="demo-status">
                 <span class="status-indicator" id="demo-status-indicator"></span>
                 <span class="status-text" id="demo-status-text">Ready</span>

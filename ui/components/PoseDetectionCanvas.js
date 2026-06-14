@@ -87,7 +87,7 @@ export class PoseDetectionCanvas {
       <div class="pose-detection-canvas-wrapper">
         <div class="pose-canvas-header">
           <div class="pose-canvas-title">
-            <h3>Human Pose Detection</h3>
+            <h3>Motion &amp; Presence</h3>
             <div class="connection-status">
               <span class="status-indicator" id="status-indicator-${this.containerId}"></span>
               <span class="status-text" id="status-text-${this.containerId}">Disconnected</span>

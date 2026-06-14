@@ -22,7 +22,7 @@ export const DEFAULTS = {
   bloom: 0.08, bloomRadius: 0.2, bloomThresh: 0.6,
   exposure: 1.3, vignette: 0.25, grain: 0.01, chromatic: 0.0005,
   boneThick: 0.018, jointSize: 0.035, glow: 0.3, trail: 0.35,
-  wireColor: '#00d878', jointColor: '#ff4060', aura: 0.02,
+  wireColor: '#F2761E', jointColor: '#C9C9BF', aura: 0.02,
   field: 0.45, waves: 0.4, ambient: 0.7, reflect: 0.2,
   fov: 50, orbitSpeed: 0.15, grid: true, room: true,
   scenario: 'auto', cycle: 30, dataSource: 'demo', wsUrl: '',
@@ -42,25 +42,25 @@ export const PRESETS = {
     bloom: 0.3, bloomRadius: 0.2, bloomThresh: 0.5,
     exposure: 1.1, vignette: 0.2, grain: 0, chromatic: 0,
     glow: 0.3, trail: 0.2, aura: 0.02, field: 0.7,
-    waves: 0.3, ambient: 0.6, reflect: 0.1, wireColor: '#40ff90', jointColor: '#4080ff',
+    waves: 0.3, ambient: 0.6, reflect: 0.1, wireColor: '#F2761E', jointColor: '#C9C9BF',
   },
   neon: {
     bloom: 2.5, bloomRadius: 0.8, bloomThresh: 0.1,
     exposure: 0.6, vignette: 0.6, grain: 0.02, chromatic: 0.004,
     glow: 2.0, trail: 1.0, aura: 0.15, field: 0.6,
-    waves: 1.0, ambient: 0.15, reflect: 0.7, wireColor: '#00ffaa', jointColor: '#ff00ff',
+    waves: 1.0, ambient: 0.15, reflect: 0.7, wireColor: '#F2761E', jointColor: '#C9C9BF',
   },
   tactical: {
     bloom: 0.5, bloomRadius: 0.3, bloomThresh: 0.4,
     exposure: 0.85, vignette: 0.4, grain: 0.04, chromatic: 0.001,
     glow: 0.5, trail: 0.4, aura: 0.03, field: 0.8,
-    waves: 0.4, ambient: 0.3, reflect: 0.15, wireColor: '#30ff60', jointColor: '#ff8800',
+    waves: 0.4, ambient: 0.3, reflect: 0.15, wireColor: '#F2761E', jointColor: '#E8590C',
   },
   medical: {
     bloom: 0.6, bloomRadius: 0.4, bloomThresh: 0.35,
     exposure: 1.0, vignette: 0.3, grain: 0.01, chromatic: 0.0005,
     glow: 0.6, trail: 0.3, aura: 0.04, field: 0.5,
-    waves: 0.3, ambient: 0.5, reflect: 0.2, wireColor: '#00ccff', jointColor: '#ff3355',
+    waves: 0.3, ambient: 0.5, reflect: 0.2, wireColor: '#F2761E', jointColor: '#C9C9BF',
   },
 };
 
@@ -463,9 +463,9 @@ export class HudController {
     if (this._rssiHistory.length < 2) return;
 
     ctx.beginPath();
-    ctx.strokeStyle = '#2090ff';
+    ctx.strokeStyle = '#F2761E';
     ctx.lineWidth = 1.5;
-    ctx.shadowColor = '#2090ff';
+    ctx.shadowColor = '#F2761E';
     ctx.shadowBlur = 4;
     for (let i = 0; i < this._rssiHistory.length; i++) {
       const x = (i / (this._rssiHistory.length - 1)) * w;
@@ -479,8 +479,8 @@ export class HudController {
     ctx.lineTo(0, h);
     ctx.closePath();
     const grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, 'rgba(32,144,255,0.15)');
-    grad.addColorStop(1, 'rgba(32,144,255,0)');
+    grad.addColorStop(0, 'rgba(242,118,30,0.15)');
+    grad.addColorStop(1, 'rgba(242,118,30,0)');
     ctx.fillStyle = grad;
     ctx.fill();
   }

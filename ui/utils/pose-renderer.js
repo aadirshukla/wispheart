@@ -17,11 +17,11 @@ export class PoseRenderer {
       showDebugInfo: false,
       
       // Colors
-      skeletonColor: '#00ff00',
-      keypointColor: '#ff0000',
-      boundingBoxColor: '#0000ff',
+      skeletonColor: '#F2761E',
+      keypointColor: '#E8590C',
+      boundingBoxColor: '#8A867C',
       confidenceColor: '#ffffff',
-      zoneColor: '#ffff00',
+      zoneColor: '#C9C9BF',
       
       // Sizes
       keypointRadius: 4,
@@ -249,7 +249,8 @@ export class PoseRenderer {
     persons.forEach((person, personIdx) => {
       if (person.confidence < this.config.confidenceThreshold || !person.keypoints) return;
 
-      const hue = (personIdx * 60) % 360; // different hue per person
+      const hue = 25; // fixed amber hue for all persons
+      const light = 50 + (personIdx * 8) % 25; // vary persons by lightness only
 
       person.keypoints.forEach((kp) => {
         if (kp.confidence <= this.config.keypointConfidenceThreshold) return;
@@ -259,9 +260,9 @@ export class PoseRenderer {
         const radius = 30 + kp.confidence * 20;
 
         const grad = this.ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-        grad.addColorStop(0, `hsla(${hue}, 100%, 55%, ${kp.confidence * 0.7})`);
-        grad.addColorStop(0.5, `hsla(${hue}, 100%, 45%, ${kp.confidence * 0.3})`);
-        grad.addColorStop(1, `hsla(${hue}, 100%, 40%, 0)`);
+        grad.addColorStop(0, `hsla(${hue}, 85%, ${light}%, ${kp.confidence * 0.7})`);
+        grad.addColorStop(0.5, `hsla(${hue}, 85%, ${light - 10}%, ${kp.confidence * 0.3})`);
+        grad.addColorStop(1, `hsla(${hue}, 85%, ${light - 15}%, 0)`);
 
         this.ctx.fillStyle = grad;
         this.ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
@@ -290,12 +291,12 @@ export class PoseRenderer {
 
     // Body part groups: [start_kp, end_kp, color]
     const bodyParts = [
-      { name: 'head',      kps: [0, 1, 2, 3, 4],           color: 'rgba(255, 100, 100, 0.4)' },
-      { name: 'torso',     kps: [5, 6, 12, 11],             color: 'rgba(100, 200, 255, 0.4)' },
-      { name: 'left_arm',  kps: [5, 7, 9],                  color: 'rgba(100, 255, 150, 0.4)' },
-      { name: 'right_arm', kps: [6, 8, 10],                 color: 'rgba(255, 200, 100, 0.4)' },
-      { name: 'left_leg',  kps: [11, 13, 15],               color: 'rgba(200, 100, 255, 0.4)' },
-      { name: 'right_leg', kps: [12, 14, 16],               color: 'rgba(255, 255, 100, 0.4)' },
+      { name: 'head',      kps: [0, 1, 2, 3, 4],           color: 'hsla(25, 85%, 62%, 0.4)' },
+      { name: 'torso',     kps: [5, 6, 12, 11],             color: 'hsla(25, 85%, 54%, 0.4)' },
+      { name: 'left_arm',  kps: [5, 7, 9],                  color: 'hsla(25, 85%, 46%, 0.4)' },
+      { name: 'right_arm', kps: [6, 8, 10],                 color: 'hsla(25, 85%, 58%, 0.4)' },
+      { name: 'left_leg',  kps: [11, 13, 15],               color: 'hsla(25, 85%, 42%, 0.4)' },
+      { name: 'right_leg', kps: [12, 14, 16],               color: 'hsla(25, 85%, 50%, 0.4)' },
     ];
 
     persons.forEach((person, personIdx) => {
@@ -571,17 +572,17 @@ export class PoseRenderer {
     this.clearCanvas();
     
     // Draw a test rectangle
-    this.ctx.fillStyle = '#ff0000';
+    this.ctx.fillStyle = '#E8590C';
     this.ctx.fillRect(50, 50, 100, 100);
-    
+
     // Draw a test circle
-    this.ctx.fillStyle = '#00ff00';
+    this.ctx.fillStyle = '#F2761E';
     this.ctx.beginPath();
     this.ctx.arc(250, 100, 50, 0, 2 * Math.PI);
     this.ctx.fill();
-    
+
     // Draw test text
-    this.ctx.fillStyle = '#0000ff';
+    this.ctx.fillStyle = '#8A867C';
     this.ctx.font = '16px Arial';
     this.ctx.fillText('Canvas Test', 50, 200);
     
@@ -612,12 +613,12 @@ export class PoseRenderer {
   }
 
   getKeypointColor(index, confidence) {
-    // Color based on body part
+    // Color based on body part — single-hue amber lightness ramp (no rainbow)
     const colors = [
-      '#ff0000', '#ff4500', '#ffa500', '#ffff00', '#adff2f', // Head/neck
-      '#00ff00', '#00ff7f', '#00ffff', '#0080ff', '#0000ff', // Torso
-      '#4000ff', '#8000ff', '#ff00ff', '#ff0080', '#ff0040', // Arms
-      '#ff8080', '#ffb380', '#ffe680'  // Legs
+      '#5a2f10', '#6e3a13', '#834616', '#985219', '#ad5e1c', // Head/neck
+      '#c26a1f', '#cf7322', '#d97a26', '#e2842e', '#e8590c', // Torso
+      '#ec6515', '#f0701d', '#f2761e', '#f5853a', '#f79456', // Arms
+      '#f9a370', '#fbb289', '#fdc1a3'  // Legs
     ];
     
     const color = colors[index % colors.length];
@@ -721,11 +722,11 @@ export const PoseRendererUtils = {
     showConfidence: true,
     showZones: true,
     showDebugInfo: false,
-    skeletonColor: '#00ff00',
-    keypointColor: '#ff0000',
-    boundingBoxColor: '#0000ff',
+    skeletonColor: '#F2761E',
+    keypointColor: '#E8590C',
+    boundingBoxColor: '#8A867C',
     confidenceColor: '#ffffff',
-    zoneColor: '#ffff00',
+    zoneColor: '#C9C9BF',
     keypointRadius: 4,
     skeletonWidth: 2,
     boundingBoxWidth: 2,

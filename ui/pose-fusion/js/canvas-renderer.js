@@ -8,17 +8,17 @@ import { SKELETON_CONNECTIONS } from './pose-decoder.js';
 export class CanvasRenderer {
   constructor() {
     this.colors = {
-      joint:      '#00d878',
-      jointGlow:  'rgba(0, 216, 120, 0.4)',
-      limb:       '#3eff8a',
-      limbGlow:   'rgba(62, 255, 138, 0.15)',
+      joint:      '#F2761E',
+      jointGlow:  'rgba(242, 118, 30, 0.4)',
+      limb:       '#F2761E',
+      limbGlow:   'rgba(242, 118, 30, 0.15)',
       csiJoint:   '#ffb020',
       csiLimb:    '#ffc850',
-      fused:      '#00e5ff',
+      fused:      '#E8590C',
       confidence: 'rgba(255,255,255,0.3)',
-      videoEmb:   '#00e5ff',
+      videoEmb:   '#F2761E',
       csiEmb:     '#ffb020',
-      fusedEmb:   '#00d878',
+      fusedEmb:   '#E8590C',
     };
   }
 
@@ -38,10 +38,10 @@ export class CanvasRenderer {
     const glowColor = color === 'amber' ? 'rgba(255,176,32,0.4)' : this.colors.jointGlow;
 
     // Extended keypoint styling
-    const fingerColor = '#ff6ef0';    // Magenta for finger tips
-    const fingerGlow = 'rgba(255,110,240,0.4)';
-    const fingerLimb = 'rgba(255,110,240,0.5)';
-    const toeColor = '#6ef0ff';       // Cyan for toes
+    const fingerColor = '#C9C9BF';    // Warm neutral for finger tips
+    const fingerGlow = 'rgba(201,201,191,0.4)';
+    const fingerLimb = 'rgba(201,201,191,0.5)';
+    const toeColor = '#8A867C';       // Warm neutral for toes
     const neckColor = '#ffffff';       // White for neck
 
     ctx.clearRect(0, 0, width, height);
@@ -146,7 +146,7 @@ export class CanvasRenderer {
     ctx.clearRect(0, 0, canvasW, canvasH);
 
     if (!heatmap || !heatmap.data || heatmap.height < 2) {
-      ctx.fillStyle = '#0a0e18';
+      ctx.fillStyle = '#14140F';
       ctx.fillRect(0, 0, canvasW, canvasH);
       ctx.font = '11px "JetBrains Mono", monospace';
       ctx.fillStyle = 'rgba(255,255,255,0.3)';
@@ -185,7 +185,7 @@ export class CanvasRenderer {
    * @param {number} h
    */
   drawEmbeddingSpace(ctx, points, w, h) {
-    ctx.fillStyle = '#050810';
+    ctx.fillStyle = '#14140F';
     ctx.fillRect(0, 0, w, h);
 
     // Grid
@@ -289,19 +289,11 @@ export class CanvasRenderer {
   }
 
   _heatmapColor(val) {
-    // Dark blue → cyan → green → yellow → red
-    if (val < 0.25) {
-      const t = val / 0.25;
-      return `rgb(${Math.floor(t * 20)}, ${Math.floor(20 + t * 60)}, ${Math.floor(60 + t * 100)})`;
-    } else if (val < 0.5) {
-      const t = (val - 0.25) / 0.25;
-      return `rgb(${Math.floor(20 + t * 20)}, ${Math.floor(80 + t * 100)}, ${Math.floor(160 - t * 60)})`;
-    } else if (val < 0.75) {
-      const t = (val - 0.5) / 0.25;
-      return `rgb(${Math.floor(40 + t * 180)}, ${Math.floor(180 + t * 75)}, ${Math.floor(100 - t * 80)})`;
-    } else {
-      const t = (val - 0.75) / 0.25;
-      return `rgb(${Math.floor(220 + t * 35)}, ${Math.floor(255 - t * 120)}, ${Math.floor(20 - t * 20)})`;
-    }
+    // Single-hue amber instrument ramp: dark well → hot amber (no blue/green)
+    const t = Math.min(1, Math.max(0, val));
+    const r = Math.round(18 + t * 237);
+    const g = Math.round(14 + Math.pow(t, 1.15) * 150);
+    const b = Math.round(10 + Math.pow(t, 2.4) * 60);
+    return `rgb(${r}, ${g}, ${b})`;
   }
 }

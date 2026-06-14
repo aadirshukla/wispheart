@@ -99,9 +99,9 @@ export class VitalsOracle {
     canvas.height = 64;
     const ctx = canvas.getContext('2d');
     const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gradient.addColorStop(0, `rgba(255, 34, 68, 1)`);
-    gradient.addColorStop(0.3, `rgba(255, 34, 68, 0.5)`);
-    gradient.addColorStop(1, `rgba(255, 34, 68, 0)`);
+    gradient.addColorStop(0, `rgba(242, 118, 30, 1)`);
+    gradient.addColorStop(0.3, `rgba(242, 118, 30, 0.5)`);
+    gradient.addColorStop(1, `rgba(242, 118, 30, 0)`);
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, 64, 64);
 
