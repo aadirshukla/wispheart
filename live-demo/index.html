@@ -129,7 +129,9 @@ function sizeCanvas(){
   W = Math.max(300, Math.floor(r.width)); H = Math.max(200, Math.floor(r.height));
   cv.width = W * dpr; cv.height = H * dpr;
   cx.setTransform(dpr,0,0,dpr,0,0);
-  cx.fillStyle = '#0A0A0A'; cx.fillRect(0,0,W,H);
+  // dim amber instrument baseline so the panel never reads as an empty black void
+  cx.fillStyle = '#15100A'; cx.fillRect(0,0,W,H);
+  seeded = false;
 }
 window.addEventListener('resize', sizeCanvas);
 
@@ -143,23 +145,29 @@ function amber(t){
 }
 
 const COLW = 4;        // px per packet column
+let seeded = false;
+function drawColumn(sc, x){
+  // smoothed global scale = a coherent, stable amber field (not patchy per-column noise)
+  let mx = 0; for (const a of sc){ if (a > mx) mx = a; }
+  gmax += (Math.max(mx, 1) - gmax) * 0.04;
+  const scale = gmax || 1, n = sc.length, bh = H / n;
+  for (let i = 0; i < n; i++){
+    cx.fillStyle = amber(sc[i] / scale);
+    cx.fillRect(x, H - (i + 1) * bh, COLW, Math.ceil(bh) + 1);
+  }
+}
 function pushColumn(sc){
   if (!sc || !sc.length) return;
-  cx.drawImage(cv, COLW, 0, W - COLW, H, 0, 0, W - COLW, H);   // scroll left
-  // per-column min/max normalization -> always-visible contrast; the band pattern
-  // visibly shifts/shimmers when motion changes the channel
-  let mn = Infinity, mx = -Infinity;
-  for (const a of sc){ if (a < mn) mn = a; if (a > mx) mx = a; }
-  const range = (mx - mn) || 1;
-  const x = W - COLW, n = sc.length, bh = H / n;
-  for (let i = 0; i < n; i++){
-    cx.fillStyle = amber((sc[i] - mn) / range);
-    cx.fillRect(x, H - (i+1)*bh, COLW, Math.ceil(bh) + 1);
+  if (!seeded){                      // fill the whole panel on first frame — never an empty black box
+    for (let x = 0; x < W; x += COLW) drawColumn(sc, x);
+    seeded = true; return;
   }
+  cx.drawImage(cv, COLW, 0, W - COLW, H, 0, 0, W - COLW, H);   // scroll left
+  drawColumn(sc, W - COLW);
 }
 
 // ---- State / meter ----
-let lastDataT = 0, isLive = false;
+let lastDataT = 0, isLive = false, mDisp = 0;
 function render(d){
   lastDataT = performance.now(); isLive = !!d.live;
   const st = d.state || 'empty';
@@ -168,8 +176,9 @@ function render(d){
     stateEl.className = 'state ' + st;
   }
   const m = d.motion || 0;
-  barEl.style.width = (m*100).toFixed(1) + '%';
-  valEl.textContent = m.toFixed(2);
+  mDisp += (m - mDisp) * 0.4;            // light smoothing -> meter/number glide, not jitter
+  barEl.style.width = (mDisp*100).toFixed(1) + '%';
+  valEl.textContent = mDisp.toFixed(2);
   if (d.subcarriers){ scnEl.textContent = d.subcarriers.length; pushColumn(d.subcarriers); }
   // badge
   const live = !!d.live;
@@ -178,10 +187,12 @@ function render(d){
 }
 
 // ---- pps from message rate (independent of backend, plus uses backend if present) ----
-let rx = 0, lastPps = performance.now();
+let rx = 0, lastPps = performance.now(), ppsDisp = 0;
 setInterval(()=>{
   const now = performance.now();
-  ppsEl.textContent = Math.round(rx / ((now-lastPps)/1000));
+  const raw = rx / ((now-lastPps)/1000);
+  ppsDisp += (raw - ppsDisp) * 0.5;
+  ppsEl.textContent = Math.round(ppsDisp);
   rx = 0; lastPps = now;
 }, 1000);
 

@@ -35,23 +35,23 @@ WS_PORT          = 8765      # websocket port the web view connects to
 HTTP_PORT        = 8766      # static server for the demo page
 SERIAL_BAUD      = 115200    # ESP32-CSI-Tool default
 
-WINDOW_SEC       = 1.6       # sliding window for the variance estimate (shorter = snappier on brief motion)
+WINDOW_SEC       = 1.0       # sliding window for the variance estimate (shorter = snappier, clears faster)
 BASELINE_SEC     = 10.0      # empty-room calibration capture length
 BASELINE_PCTL    = 0.30      # use a low percentile of calib samples (robust if someone moves)
 
-NORM_SPAN        = 2.2       # variance ratio (window/baseline) that maps motion -> 1.0 (lower = more sensitive)
+NORM_SPAN        = 2.6       # variance ratio (window/baseline) that maps motion -> 1.0 (higher = less twitchy)
 BASELINE_ADAPT   = 0.015     # slow EMA that tracks empty-room drift (only while EMPTY+calm)
 
-PRESENT_ON       = 0.20      # motion >= this  -> become PRESENT
-PRESENT_OFF      = 0.10      # motion <= this  counts as "low"
-ABSENT_HOLD_SEC  = 2.5       # must stay low this long before returning to EMPTY (anti-flicker)
-MOTION_ON        = 0.28      # present + motion >= this -> MOTION  (else STILL)
-MOTION_OFF       = 0.16      # present + motion <= this -> STILL
+PRESENT_ON       = 0.28      # motion >= this  -> become PRESENT (higher = needs clearer motion)
+PRESENT_OFF      = 0.14      # motion <= this  counts as "low"
+ABSENT_HOLD_SEC  = 0.8       # must stay low this long before returning to EMPTY (shorter = snappier clear)
+MOTION_ON        = 0.42      # present + motion >= this -> MOTION  (else STILL)
+MOTION_OFF       = 0.24      # present + motion <= this -> STILL
 
 BROADCAST_HZ     = 120       # web-view poll cap (one frame per CSI packet, up to this rate)
 SIM_HZ           = 30        # simulated packet rate
-SIM_EVENT_PERIOD = 9.0       # seconds between automatic sim motion events
-SIM_EVENT_LEN    = 2.5       # length of each automatic sim motion event
+SIM_EVENT_PERIOD = 11.0      # seconds between automatic sim motion events
+SIM_EVENT_LEN    = 2.0       # length of each automatic sim motion event
 SIM_K            = 52        # simulated subcarrier count
 
 
